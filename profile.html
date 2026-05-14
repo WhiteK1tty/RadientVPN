@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Radient VPN</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B4EE6'/%3E%3Cpath d='M32 10l16 6v14c0 12-16 24-16 24S16 42 16 30V16l16-6z' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .key-box {
+            background: rgba(107,78,230,0.08);
+            border: 1px solid rgba(107,78,230,0.2);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            color: var(--accent-light);
+            word-break: break-all;
+        }
+        .no-key {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <span class="brand-name">Radient</span>
+            </a>
+            <nav class="main-nav">
+                <a href="index.html">Главная</a>
+                <a href="index.html#pricing">Тариф</a>
+                <a href="index.html#faq">FAQ</a>
+            </nav>
+            <a href="#" onclick="logout()" class="btn btn-small btn-secondary">Выйти</a>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="container">
+            <div class="profile-grid">
+                <aside class="profile-sidebar">
+                    <ul class="menu">
+                        <li class="active">Обзор</li>
+                        <li>Мой ключ</li>
+                        <li>История оплат</li>
+                        <li>Настройки</li>
+                    </ul>
+                </aside>
+
+                <div class="profile-content">
+                    <h2>Обзор аккаунта</h2>
+                    <div id="loading" style="color:var(--text-muted);font-size:0.9rem;">Загрузка...</div>
+                    <div id="profileData" style="display:none">
+                        <div class="profile-row">
+                            <span>Email</span>
+                            <span id="pEmail">—</span>
+                        </div>
+                        <div class="profile-row">
+                            <span>Тариф</span>
+                            <span>PRO</span>
+                        </div>
+                        <div class="profile-row">
+                            <span>Статус подписки</span>
+                            <span id="pStatus" class="status-badge inactive">Не активна</span>
+                        </div>
+                        <div class="profile-row">
+                            <span>Ключ</span>
+                            <span id="pKey" class="no-key">—</span>
+                        </div>
+                        <div class="profile-row" id="activatedRow" style="display:none">
+                            <span>Активирован</span>
+                            <span id="pActivated">—</span>
+                        </div>
+                        <div class="profile-row" style="border:0; padding-top:16px;">
+                            <a href="index.html#pricing" class="btn btn-primary">Продлить подписку</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const token = localStorage.getItem('token');
+        if (!token) window.location.href = 'login.html';
+
+        async function loadProfile() {
+            const res = await fetch('/api/me', {
+                headers: { 'Authorization': 'Bearer ' + token }
+            });
+            const data = await res.json();
+            if (!data.success) {
+                localStorage.removeItem('token');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('profileData').style.display = 'block';
+            document.getElementById('pEmail').textContent = data.email;
+
+            if (data.key) {
+                const el = document.getElementById('pKey');
+                el.className = 'key-box';
+                el.textContent = data.key;
+                document.getElementById('pStatus').className = 'status-badge active';
+                document.getElementById('pStatus').textContent = 'Активна';
+            }
+
+            if (data.activated_key) {
+                document.getElementById('activatedRow').style.display = 'flex';
+                document.getElementById('pActivated').textContent = new Date(data.activated_key.activated_at).toLocaleDateString('ru-RU');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('email');
+            window.location.href = 'index.html';
+        }
+
+        loadProfile();
+    </script>
+</body>
+</html>

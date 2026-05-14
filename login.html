@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Radient VPN</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B4EE6'/%3E%3Cpath d='M32 10l16 6v14c0 12-16 24-16 24S16 42 16 30V16l16-6z' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-body">
+
+    <div class="auth-orb auth-orb-1"></div>
+    <div class="auth-orb auth-orb-2"></div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="index.html" class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <span class="brand-name">Radient</span>
+            </a>
+            <a href="index.html" class="btn btn-small btn-secondary">На главную</a>
+        </div>
+    </header>
+
+    <main class="auth-page">
+        <div class="auth-stack" id="authStack">
+            <div class="auth-box auth-enter" id="loginBox" data-mode="login">
+                <div class="auth-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                </div>
+                <h1>С возвращением</h1>
+                <p class="auth-sub">Войдите в личный кабинет Radient</p>
+                <div class="auth-error" id="loginError"></div>
+                <form id="loginForm" novalidate>
+                    <label class="auth-field">
+                        <span class="auth-field-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                        </span>
+                        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+                    </label>
+                    <label class="auth-field">
+                        <span class="auth-field-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <input type="password" name="password" placeholder="Пароль" autocomplete="current-password" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">
+                        <span class="auth-submit-label">Войти</span>
+                        <span class="auth-spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+                <p class="auth-switch">Нет аккаунта? <a href="#register" data-switch="register">Регистрация</a></p>
+            </div>
+
+            <div class="auth-box auth-hidden" id="registerBox" data-mode="register">
+                <div class="auth-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                </div>
+                <h1>Создание аккаунта</h1>
+                <p class="auth-sub">Пара секунд и у вас есть Radient</p>
+                <div class="auth-error" id="registerError"></div>
+                <form id="registerForm" novalidate>
+                    <label class="auth-field">
+                        <span class="auth-field-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+                        </span>
+                        <input type="email" name="email" placeholder="Email" autocomplete="email" required>
+                    </label>
+                    <label class="auth-field">
+                        <span class="auth-field-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </span>
+                        <input type="password" name="password" placeholder="Пароль (мин. 6 символов)" autocomplete="new-password" required minlength="6">
+                    </label>
+                    <label class="auth-field">
+                        <span class="auth-field-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        </span>
+                        <input type="password" name="password2" placeholder="Повторите пароль" autocomplete="new-password" required>
+                    </label>
+                    <button type="submit" class="btn btn-primary btn-full auth-submit">
+                        <span class="auth-submit-label">Зарегистрироваться</span>
+                        <span class="auth-spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+                <p class="auth-switch">Уже есть аккаунт? <a href="#login" data-switch="login">Войти</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const loginBox = document.getElementById('loginBox');
+        const registerBox = document.getElementById('registerBox');
+
+        function switchTo(mode, { skipAnimation = false } = {}) {
+            const current = loginBox.classList.contains('auth-hidden') ? registerBox : loginBox;
+            const next = mode === 'register' ? registerBox : loginBox;
+            if (current === next) return;
+
+            const doSwap = () => {
+                current.classList.add('auth-hidden');
+                current.classList.remove('auth-enter', 'auth-leave');
+                next.classList.remove('auth-hidden', 'auth-leave');
+                // форс рефлоу для повторного запуска анимации
+                void next.offsetWidth;
+                next.classList.add('auth-enter');
+                const firstInput = next.querySelector('input');
+                if (firstInput) setTimeout(() => firstInput.focus({ preventScroll: true }), 260);
+            };
+
+            if (skipAnimation) {
+                doSwap();
+                return;
+            }
+
+            current.classList.remove('auth-enter');
+            current.classList.add('auth-leave');
+            setTimeout(doSwap, 220);
+        }
+
+        document.querySelectorAll('[data-switch]').forEach(a => {
+            a.addEventListener('click', (e) => {
+                e.preventDefault();
+                const mode = a.dataset.switch;
+                history.replaceState(null, '', '#' + mode);
+                switchTo(mode);
+                clearError(mode === 'register' ? 'registerError' : 'loginError');
+            });
+        });
+
+        if (window.location.hash === '#register') switchTo('register', { skipAnimation: true });
+
+        function clearError(id) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = '';
+        }
+
+        function showError(id, message) {
+            const box = document.getElementById(id === 'loginError' ? 'loginBox' : 'registerBox');
+            const el = document.getElementById(id);
+            el.textContent = message;
+            box.classList.remove('auth-shake');
+            void box.offsetWidth;
+            box.classList.add('auth-shake');
+        }
+
+        function setLoading(form, loading) {
+            const btn = form.querySelector('.auth-submit');
+            if (!btn) return;
+            btn.classList.toggle('is-loading', loading);
+            btn.disabled = loading;
+            form.querySelectorAll('input').forEach(inp => { inp.disabled = loading; });
+        }
+
+        async function api(path, body) {
+            const res = await fetch(path, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body)
+            });
+            let data = null;
+            try { data = await res.json(); } catch (_) {}
+            return { ok: res.ok, status: res.status, data };
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError('registerError');
+            const fd = new FormData(e.target);
+            const data = Object.fromEntries(fd);
+            if (data.password.length < 6) {
+                showError('registerError', 'Пароль должен быть не менее 6 символов');
+                return;
+            }
+            if (data.password !== data.password2) {
+                showError('registerError', 'Пароли не совпадают');
+                return;
+            }
+            setLoading(e.target, true);
+            const res = await api('/api/register', { email: data.email, password: data.password });
+            setLoading(e.target, false);
+            if (res.ok && res.data && res.data.success) {
+                localStorage.setItem('token', res.data.token);
+                localStorage.setItem('email', res.data.email);
+                successTransitionTo('profile.html');
+            } else {
+                showError('registerError', (res.data && res.data.message) || 'Ошибка регистрации');
+            }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearError('loginError');
+            const fd = new FormData(e.target);
+            const data = Object.fromEntries(fd);
+            setLoading(e.target, true);
+            const res = await api('/api/login', { email: data.email, password: data.password });
+            setLoading(e.target, false);
+            if (res.ok && res.data && res.data.success) {
+                localStorage.setItem('token', res.data.token);
+                localStorage.setItem('email', res.data.email);
+                successTransitionTo('profile.html');
+            } else {
+                showError('loginError', (res.data && res.data.message) || 'Ошибка входа');
+            }
+        });
+
+        function successTransitionTo(url) {
+            document.body.classList.add('auth-success');
+            setTimeout(() => { window.location.href = url; }, 350);
+        }
+    </script>
+</body>
+</html>
