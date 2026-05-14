@@ -1,4 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // ===== Mobile burger menu =====
+    const burger = document.getElementById('burger');
+    const mainNav = document.getElementById('mainNav');
+    if (burger && mainNav) {
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('is-open');
+            mainNav.classList.toggle('is-open');
+        });
+        // Close on link click
+        mainNav.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => {
+                burger.classList.remove('is-open');
+                mainNav.classList.remove('is-open');
+            });
+        });
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!burger.contains(e.target) && !mainNav.contains(e.target)) {
+                burger.classList.remove('is-open');
+                mainNav.classList.remove('is-open');
+            }
+        });
+    }
+
     // ===== Scroll reveal: локальный stagger по каждой секции =====
     const animated = document.querySelectorAll('.animate');
     const groupMap = new WeakMap();
